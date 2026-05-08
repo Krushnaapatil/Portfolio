@@ -1,106 +1,124 @@
 export const myProjects = [
   {
     id: 1,
-    title: "Blog Post Website",
+    title: "Gen AI Interview Preparation",
     description:
-      "A simple blogging platform with features to compose, delete, and update posts.",
+      "A production-ready AI-powered interview preparation platform with resume analysis, ATS optimization, and AI-generated interview questions.",
     subDescription: [
-      "Implemented core CRUD functionality for posts: create, update, and delete.",
-      "Used EJS templating with Express.js and Body-Parser for dynamic content rendering.",
-      "Applied basic CSS for a clean and user-friendly UI.",
-      "Learned and applied Gitignore for better project structure and version control."
+      "Built a full-stack SaaS-style web application using React.js, Node.js, Express.js, and MongoDB.",
+      "Implemented secure JWT authentication with token blacklisting and protected routes.",
+      "Integrated Gemini AI for resume analysis, skill gap detection, and personalized interview question generation.",
+      "Generated ATS-optimized resumes and downloadable PDF reports using Puppeteer.",
+      "Designed scalable backend architecture with controllers, services, middlewares, and RESTful APIs."
     ],
-    href: "",
+    href: "https://hireready-with-ai.vercel.app/",
     logo: "",
-    image: "/assets/projects/blog-post.jpg",
+    image: "/assets/projects/genai-interview-prep.jpg",
     tags: [
       {
         id: 1,
-        name: "EJS",
-        path: "/assets/logos/ejs.svg",
+        name: "React",
+        path: "/assets/logos/react.svg",
       },
       {
         id: 2,
-        name: "Express.js",
-        path: "/assets/logos/express.svg",
-      },
-      {
-        id: 3,
         name: "Node.js",
         path: "/assets/logos/nodejs.svg",
       },
       {
+        id: 3,
+        name: "Express.js",
+        path: "/assets/logos/express.svg",
+      },
+      {
         id: 4,
-        name: "CSS",
-        path: "/assets/logos/css3.svg",
+        name: "MongoDB",
+        path: "/assets/logos/mongodb.svg",
+      },
+      {
+        id: 5,
+        name: "JWT",
+        path: "/assets/logos/jwt.svg",
       },
     ],
   },
+
   {
-  id: 2,
-  title: "Family Travel Tracker",
-  description:
-    "A fun web app where users can add family members and mark the countries they have visited together.",
-  subDescription: [
-    "Focused on backend logic with PostgreSQL to store and update visited countries for each family member.",
-    "Implemented dynamic rendering with EJS templates for smooth user interaction.",
-    "Used JavaScript for interactivity and form handling.",
-    "Styled with CSS for a simple, user-friendly experience."
-  ],
-  href: "",
-  logo: "",
-  image: "/assets/projects/travel-tracker.jpg",
-  tags: [
-    {
-      id: 1,
-      name: "PostgreSQL",
-      path: "/assets/logos/postgresql.svg",
-    },
-    {
-      id: 2,
-      name: "Express.js",
-      path: "/assets/logos/express.svg",
-    },
-    {
-      id: 3,
-      name: "CSS",
-      path: "/assets/logos/css3.svg",
-    },
-  ],
-},
+    id: 2,
+    title: "Real-Time Collaborative Code Editor",
+    description:
+      "A Google Docs–style collaborative code editor with real-time synchronization and cloud deployment on AWS ECS.",
+    subDescription: [
+      "Developed a real-time collaborative editor using React.js, Monaco Editor, Yjs, and Socket.io.",
+      "Implemented CRDT-based synchronization with Yjs for conflict-free multi-user collaboration.",
+      "Containerized the full-stack application using Docker with a production-ready multi-stage build.",
+      "Deployed scalable containers on AWS ECS with Docker images managed through AWS ECR.",
+      "Built backend WebSocket infrastructure with Node.js and Express.js for seamless live updates."
+    ],
+    href: "https://docker-aws-editor.onrender.com/",
+    logo: "",
+    image: "assets/projects/real-time-code-editor.jpg",
+    tags: [
+      {
+        id: 1,
+        name: "React",
+        path: "/assets/logos/react.svg",
+      },
+      {
+        id: 2,
+        name: "Socket.io",
+        path: "/assets/logos/socketio.svg",
+      },
+      {
+        id: 3,
+        name: "Docker",
+        path: "/assets/logos/docker.svg",
+      },
+      {
+        id: 4,
+        name: "AWS",
+        path: "/assets/logos/aws.svg",
+      },
+      {
+        id: 5,
+        name: "Node.js",
+        path: "/assets/logos/nodejs.svg",
+      },
+    ],
+  },
+
   {
-  id: 3,
-  title: "Keeper App Clone",
-  description:
-    "A simple note-taking app where users can create and delete notes with a title and description.",
-  subDescription: [
-    "Built with React.js to manage state and dynamically render notes.",
-    "Implemented components for note creation, display, and deletion.",
-    "Used props and hooks to handle data flow and interactivity.",
-    "Styled with CSS for a clean and minimal design similar to Google Keep."
-  ],
-  href: "",
-  logo: "",
-  image: "/assets/projects/keeper-app-clone.jpg",
-  tags: [
-    {
-      id: 1,
-      name: "React",
-      path: "/assets/logos/react.svg",
-    },
-    {
-      id: 2,
-      name: "CSS",
-      path: "/assets/logos/css3.svg",
-    },
-    {
-      id: 3,
-      name: "HTML",
-      path: "/assets/logos/html5.svg",
-    },
-  ],
-},
-  
+    id: 3,
+    title: "Keeper App Clone",
+    description:
+      "A simple note-taking app where users can create and delete notes with a title and description.",
+    subDescription: [
+      "Built with React.js to manage state and dynamically render notes.",
+      "Implemented components for note creation, display, and deletion.",
+      "Used props and hooks to handle data flow and interactivity.",
+      "Styled with CSS for a clean and minimal design similar to Google Keep."
+    ],
+    href: "https://keeper-app-clone.vercel.app/",
+    logo: "",
+    image: "/assets/projects/keeper-app-clone.jpg",
+    tags: [
+      {
+        id: 1,
+        name: "React",
+        path: "/assets/logos/react.svg",
+      },
+      {
+        id: 2,
+        name: "CSS",
+        path: "/assets/logos/css3.svg",
+      },
+      {
+        id: 3,
+        name: "HTML",
+        path: "/assets/logos/html5.svg",
+      },
+    ],
+  },
 ];
 
 export const mySocials = [
@@ -143,16 +161,18 @@ export const experiences = [
     ],
   },
   {
-  title: "Full-Stack Developer Intern",
-  job: "StaxTech | Remote",
-  date: "Jun 2025 – Jul 2025",
+  title: "Software Engineer Intern",
+  job: "Paarsh Infotech Private Limited | On-site",
+  date: "Jan 2026 – Feb 2026",
   contents: [
-    "Built and deployed a 3D Portfolio Website and a To-Do List App.",
-    "Worked with React.js, Node.js, Express.js, EJS, TailwindCSS, and Framer Motion.",
-    "Gained hands-on experience in full-stack architecture, responsive design, and backend logic.",
+    "Worked on full-stack web development using EJS, JavaScript, React.js, and MongoDB in real-world project environments.",
+    "Applied Object-Oriented Programming principles and backend architecture concepts to build scalable applications.",
+    "Collaborated on frontend development, database integration, and responsive user interface implementation.",
+    "Strengthened practical experience in REST APIs, debugging, version control, and maintainable code practices.",
   ],
 },
 ];
+
 export const reviews = [
   {
     name: "Aarav Sharma",

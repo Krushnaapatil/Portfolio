@@ -1,7 +1,7 @@
 import { OrbitingCircles } from "./OrbitingCircle";
 
 export function FrameWorks() {
-    const skills = ["python","github","cplusplus","css3","java","threejs","git","html5","javascript","microsoft","react","visualstudiocode","tailwindcss","vitejs","sql"];
+    const skills = ["github","cplusplus","css3","java","threejs","git","html5","javascript","react","visualstudiocode","tailwindcss","sql","nodejs","docker","aws"];
   return (
     <div className="relative flex h-[15rem] w-full flex-col items-center justify-center ">
       <OrbitingCircles iconSize={40}>
