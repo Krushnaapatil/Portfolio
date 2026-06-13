@@ -6,12 +6,12 @@ Source: https://sketchfab.com/3d-models/tenhun-falling-spaceman-fanart-9fd80b6a2
 Title: Tenhun Falling spaceman (FanArt)
 */
 
-import React, { useEffect, useRef } from 'react'
+import React, { memo, useEffect, useRef } from 'react'
 import { useGLTF, useAnimations } from '@react-three/drei'
 import { useMotionValue, useSpring } from 'motion/react';
 import { useFrame } from '@react-three/fiber';
 
-export function Astronaut(props) {
+function AstronautComponent(props) {
   const group = useRef();
   const { nodes, materials, animations } = useGLTF('/models/tenhun_falling_spaceman_fanart.glb');
   const { actions } = useAnimations(animations, group);
@@ -24,7 +24,9 @@ export function Astronaut(props) {
   const ySpring = useSpring(yPosition, { damping: 30 });
   useEffect(()=> {ySpring.set(-1);}, [ySpring]);
   useFrame(()=>{
-    group.current.position.y = ySpring.get();
+    if (group.current) {
+      group.current.position.y = ySpring.get();
+    }
   })
   return (
     <group 
@@ -118,3 +120,5 @@ export function Astronaut(props) {
 }
 
 useGLTF.preload('/models/tenhun_falling_spaceman_fanart.glb')
+
+export const Astronaut = memo(AstronautComponent)

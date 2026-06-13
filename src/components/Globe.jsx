@@ -2,7 +2,7 @@
 
 import createGlobe from "cobe";
 import { useMotionValue, useSpring } from "motion/react";
-import { useEffect, useRef } from "react";
+import { memo, useEffect, useRef } from "react";
 
 import { twMerge } from "tailwind-merge";
 
@@ -12,12 +12,12 @@ const GLOBE_CONFIG = {
   width: 800,
   height: 800,
   onRender: () => {},
-  devicePixelRatio: 2,
+  devicePixelRatio: 1.5,
   phi: 0,
   theta: 0.3,
   dark: 1,
   diffuse: 0.4,
-  mapSamples: 16000,
+  mapSamples: 8000,
   mapBrightness: 1.2,
   baseColor: [1, 1, 1],
   markerColor: [1, 1, 1],
@@ -36,15 +36,14 @@ const GLOBE_CONFIG = {
   ],
 };
 
-export function Globe({
+function GlobeComponent({
   className,
   config = GLOBE_CONFIG,
 }) {
-  let phi = 0;
-  let width = 0;
   const canvasRef = useRef(null);
   const pointerInteracting = useRef(null);
-  const pointerInteractionMovement = useRef(0);
+  const phi = useRef(0);
+  const width = useRef(0);
 
   const r = useMotionValue(0);
   const rs = useSpring(r, {
@@ -63,7 +62,6 @@ export function Globe({
   const updateMovement = (clientX) => {
     if (pointerInteracting.current !== null) {
       const delta = clientX - pointerInteracting.current;
-      pointerInteractionMovement.current = delta;
       r.set(r.get() + delta / MOVEMENT_DAMPING);
     }
   };
@@ -71,7 +69,7 @@ export function Globe({
   useEffect(() => {
     const onResize = () => {
       if (canvasRef.current) {
-        width = canvasRef.current.offsetWidth;
+        width.current = canvasRef.current.offsetWidth;
       }
     };
 
@@ -80,13 +78,13 @@ export function Globe({
 
     const globe = createGlobe(canvasRef.current, {
       ...config,
-      width: width * 2,
-      height: width * 2,
+      width: width.current * 1.5,
+      height: width.current * 1.5,
       onRender: (state) => {
-        if (!pointerInteracting.current) phi += 0.005;
-        state.phi = phi + rs.get();
-        state.width = width * 2;
-        state.height = width * 2;
+        if (!pointerInteracting.current) phi.current += 0.005;
+        state.phi = phi.current + rs.get();
+        state.width = width.current * 1.5;
+        state.height = width.current * 1.5;
       },
     });
 
@@ -123,3 +121,5 @@ export function Globe({
     </div>
   );
 }
+
+export const Globe = memo(GlobeComponent);

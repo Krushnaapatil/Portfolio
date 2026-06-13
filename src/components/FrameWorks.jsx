@@ -1,7 +1,9 @@
+import { memo } from "react";
 import { OrbitingCircles } from "./OrbitingCircle";
 
 export function FrameWorks() {
     const skills = ["github","cplusplus","css3","java","threejs","git","html5","javascript","react","visualstudiocode","tailwindcss","sql","nodejs","docker","aws"];
+    const reversedSkills = [...skills].reverse();
   return (
     <div className="relative flex h-[15rem] w-full flex-col items-center justify-center ">
       <OrbitingCircles iconSize={40}>
@@ -10,7 +12,7 @@ export function FrameWorks() {
         ))}
       </OrbitingCircles>
       <OrbitingCircles iconSize={25} radius={100} reverse speed={2}>
-        {skills.reverse().map((skill, index) => (
+        {reversedSkills.map((skill, index) => (
             <Icon key={index} src={`assets/logos/${skill}.svg`} />
         ))}
       </OrbitingCircles>
@@ -19,5 +21,7 @@ export function FrameWorks() {
 }
 
 const Icon = ({src}) => (
-    <img src={src} className="duration-200 rounded-sm hover:scale-110 "/>
+    <img src={src} loading="lazy" decoding="async" className="duration-200 rounded-sm hover:scale-110 "/>
 );
+
+export default memo(FrameWorks);

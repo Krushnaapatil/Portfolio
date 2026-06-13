@@ -1,10 +1,14 @@
+import { memo } from "react";
 import { motion } from "motion/react";
+
 const Card = ({ style, text, image, containerRef }) => {
   return image && !text ? (
     <motion.img 
         className="absolute w-15 cursor-grab" 
         style={style} 
         src={image}
+        loading="lazy"
+        decoding="async"
         whileHover={{ scale: 1.05 }}
         drag
         dragConstraints={containerRef}
@@ -24,4 +28,4 @@ const Card = ({ style, text, image, containerRef }) => {
   )
 }
 
-export default Card
+export default memo(Card)

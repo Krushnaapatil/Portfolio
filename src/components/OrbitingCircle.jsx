@@ -1,7 +1,7 @@
+import React, { memo, useMemo } from "react";
 import { twMerge } from "tailwind-merge";
-import React from "react";
 
-export function OrbitingCircles({
+function OrbitingCirclesComponent({
   className,
   children,
   reverse,
@@ -12,7 +12,7 @@ export function OrbitingCircles({
   speed = 1,
   ...props
 }) {
-  const calculatedDuration = duration / speed;
+  const calculatedDuration = useMemo(() => duration / speed, [duration, speed]);
   return (
     <>
       {path && (
@@ -55,3 +55,5 @@ export function OrbitingCircles({
     </>
   );
 }
+
+export const OrbitingCircles = memo(OrbitingCirclesComponent);

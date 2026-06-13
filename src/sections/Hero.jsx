@@ -11,6 +11,7 @@ import Loader from "../components/Loader"
 
 const Hero = () => {
   const isMobile = useMediaQuery({maxWidth: 853});
+  const canvasDpr = isMobile ? [1, 1.25] : [1, 1.5];
   return (
     <section className="flex items-start justify-center md:items-start md:justify-start min-h-screen overflow-hidden c-space">
         <HeroText />
@@ -18,14 +19,20 @@ const Hero = () => {
         <figure 
           className="absolute inset-0" 
           style={{pointerEvents: "none"}}>
-            <Canvas camera={{ position: [0, 1, 3] }}>
+            <Canvas camera={{ position: [0, 1, 3] }} dpr={canvasDpr} gl={{ antialias: false, powerPreference: "high-performance" }}>
               <Suspense fallback={<Loader />}>
-              <Float>
+              {isMobile ? (
+                <Astronaut 
+                  scale={0.23} 
+                  position={[0, -1.5, 0]}
+                />
+              ) : (
+                <Float>
               <Astronaut 
-                scale={isMobile && 0.23} 
-                position={isMobile && [0, -1.5, 0]}/>
-              </Float>
-              <Rig />
+                />
+                </Float>
+              )}
+              {!isMobile && <Rig />}
               </Suspense>
             </Canvas>
         </figure>

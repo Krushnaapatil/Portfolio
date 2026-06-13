@@ -1,5 +1,7 @@
+import { memo } from "react";
 import { FlipWords } from "./FlipWords";
-import {motion} from "motion/react";
+import { motion } from "motion/react";
+
 const HeroText = () => {
   const words = ["Secure", "Modern", "Scalable"];
   const variants = {
@@ -80,4 +82,4 @@ const HeroText = () => {
   )
 }
 
-export default HeroText
+export default memo(HeroText)
