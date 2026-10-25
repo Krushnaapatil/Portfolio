@@ -10,6 +10,12 @@ import Testimonial from "./sections/Testimonial";
 import Contact from "./sections/Contact";
 import Footer from "./sections/Footer";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+// Wrapper for standalone section routes so the fixed navbar
+// doesn't cover the content after a page refresh / direct load.
+function SectionPage({ children }) {
+  return <main className="pt-16">{children}</main>;
+}
+
 // Page with full website
 function HomePage() {
   return (
@@ -35,11 +41,11 @@ function App() {
           <Route path="/" element={<HomePage />} />
 
           {/* Individual section routes */}
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/experiences" element={<Experiences />} />
-          <Route path="/testimonial" element={<Testimonial />} />
-          <Route path="/contact" element={<Contact />} />
+          <Route path="/about" element={<SectionPage><About /></SectionPage>} />
+          <Route path="/projects" element={<SectionPage><Projects /></SectionPage>} />
+          <Route path="/experiences" element={<SectionPage><Experiences /></SectionPage>} />
+          <Route path="/testimonial" element={<SectionPage><Testimonial /></SectionPage>} />
+          <Route path="/contact" element={<SectionPage><Contact /></SectionPage>} />
         </Routes>
         <Footer />
       </div>

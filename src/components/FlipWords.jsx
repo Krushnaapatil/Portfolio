@@ -1,9 +1,9 @@
 "use client";
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState, memo } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { twMerge } from "tailwind-merge";
 
-export const FlipWords = ({
+export const FlipWords = memo(({
   words,
   duration = 3000,
   className
@@ -87,4 +87,4 @@ export const FlipWords = ({
       </motion.div>
     </AnimatePresence>
   );
-};
+});
